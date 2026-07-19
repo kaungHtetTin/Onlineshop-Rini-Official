@@ -1,0 +1,285 @@
+import React, { useEffect, useState } from 'react';
+import { AppBar, Toolbar, Typography, IconButton, Badge, InputBase, Box, Container, Stack, Button } from '@mui/material';
+import { Search, ShoppingCart, ChatBubbleOutlined, Favorite, Checkroom, Category, LocalMall } from '@mui/icons-material';
+import { styled, alpha, useTheme } from '@mui/material/styles';
+import { Link, router, usePage } from '@/spa/router';
+import { routeWithBase } from '@/Utils/url';
+import { useCartStore } from '@/stores/cartStore';
+import { useWishlistStore } from '@/stores/wishlistStore';
+import ProfileMenu from '@/Components/User/ProfileMenu';
+import { getMusicStoreColors } from '@/Components/User/musicStoreDesign';
+import LanguageSwitcher from '@/Components/LanguageSwitcher';
+import { useUserChrome } from '@/Layouts/UserChromeContext';
+import { useTranslation } from '@/Utils/i18n';
+
+const SearchContainer = styled('form')(({ theme }) => ({
+    position: 'relative',
+    borderRadius: 8,
+    backgroundColor: alpha(theme.palette.common.white, 0.92),
+    '&:hover': {
+        backgroundColor: theme.palette.common.white,
+    },
+    marginRight: theme.spacing(1),
+    marginLeft: 0,
+    width: '100%',
+    [theme.breakpoints.up('sm')]: {
+        marginLeft: theme.spacing(2),
+        width: 'auto',
+    },
+    border: '1px solid rgba(244, 194, 103, 0.35)',
+    minWidth: 0,
+}));
+
+const SearchIconWrapper = styled('button')(({ theme }) => ({
+    padding: theme.spacing(0, 1.25),
+    height: '100%',
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: getMusicStoreColors(theme).rosin,
+    border: 0,
+    background: 'transparent',
+    cursor: 'pointer',
+    '&:hover': {
+        color: getMusicStoreColors(theme).brass,
+    },
+}));
+
+const StyledInputBase = styled(InputBase)((({ theme }) => ({
+    color: theme.palette.text.primary,
+    width: '100%',
+    '& .MuiInputBase-input': {
+        padding: theme.spacing(0.75, 1, 0.75, 0),
+        paddingLeft: `calc(1em + ${theme.spacing(3)})`,
+        transition: theme.transitions.create('width'),
+        fontSize: '0.85rem',
+        fontWeight: 600,
+        color: getMusicStoreColors(theme).ink,
+        '&::placeholder': {
+            color: alpha(getMusicStoreColors(theme).coal, 0.72),
+            opacity: 1,
+            fontWeight: 500,
+        },
+        width: '100%',
+        [theme.breakpoints.up('md')]: {
+            width: '25ch',
+        },
+    },
+})));
+
+const Navbar = ({ persistentRoot = false }) => {
+    const theme = useTheme();
+    const musicColors = getMusicStoreColors(theme);
+    const { app_base, auth, chat_unread_count, app_settings } = usePage().props;
+    const { url } = usePage();
+    const [search, setSearch] = useState('');
+    const cartCount = useCartStore((s) => s.itemCount());
+    const wishCount = useWishlistStore((s) => s.count());
+    const appName = app_settings?.app_name || 'Maison Mode';
+    const userChrome = useUserChrome();
+    const t = useTranslation();
+
+    useEffect(() => {
+        const queryString = typeof url === 'string' ? url.split('?')[1] : '';
+        const params = new URLSearchParams(queryString || '');
+        setSearch(params.get('search') || '');
+    }, [url]);
+
+    if (userChrome?.persistent && !persistentRoot) {
+        return null;
+    }
+
+    const submitSearch = (event) => {
+        event.preventDefault();
+
+        const term = search.trim();
+        router.get(
+            routeWithBase('/products', app_base),
+            term ? { search: term } : {},
+            {
+                preserveScroll: false,
+                preserveState: false,
+            },
+        );
+    };
+
+    const renderSearch = (placeholder) => (
+        <SearchContainer onSubmit={submitSearch}>
+            <SearchIconWrapper type="submit" aria-label={t('storefront.search_products', 'Search products')}>
+                <Search sx={{ fontSize: '1.1rem' }} />
+            </SearchIconWrapper>
+            <StyledInputBase
+                placeholder={placeholder}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                inputProps={{ 'aria-label': t('storefront.search_products', 'Search products') }}
+            />
+        </SearchContainer>
+    );
+
+    return (
+        <AppBar position="sticky" elevation={0} sx={{
+            bgcolor: 'rgba(23, 20, 22, 0.95)',
+            color: 'white',
+            backdropFilter: 'blur(16px)',
+            borderBottom: `1px solid ${alpha(musicColors.amber, 0.34)}`,
+            boxShadow: '0 16px 40px rgba(23, 19, 18, 0.16)',
+            zIndex: 1100,
+        }}>
+            <Container maxWidth="lg">
+                <Toolbar variant="dense" sx={{ px: { xs: 0, sm: 1 }, minHeight: { xs: 50, sm: 56 } }}>
+                    <Box
+                        component={Link}
+                        href={routeWithBase('/', app_base)}
+                        sx={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            minWidth: 0,
+                            mr: { xs: 0.75, sm: 2 },
+                            color: 'inherit',
+                            textDecoration: 'none',
+                        }}
+                    >
+                        {app_settings?.logo_url ? (
+                            <Box
+                                component="img"
+                                src={app_settings.logo_url}
+                                alt=""
+                                sx={{
+                                    width: { xs: 28, sm: 30 },
+                                    height: { xs: 28, sm: 30 },
+                                    objectFit: 'contain',
+                                    borderRadius: 1,
+                                    bgcolor: musicColors.sheet,
+                                }}
+                            />
+                        ) : (
+                            <Box
+                                sx={{
+                                    width: { xs: 28, sm: 30 },
+                                    height: { xs: 28, sm: 30 },
+                                    display: 'grid',
+                                    placeItems: 'center',
+                                    borderRadius: 1.5,
+                                    bgcolor: musicColors.brass,
+                                    color: musicColors.ink,
+                                    fontSize: '0.95rem',
+                                    fontWeight: 900,
+                                }}
+                            >
+                                <Checkroom fontSize="inherit" />
+                            </Box>
+                        )}
+                        <Box sx={{ display: { xs: 'none', sm: 'block' }, minWidth: 0 }}>
+                            <Typography
+                                variant="subtitle1"
+                                noWrap
+                                sx={{
+                                    maxWidth: { sm: 180, md: 220 },
+                                    fontWeight: 900,
+                                    color: musicColors.amber,
+                                    lineHeight: 1.05,
+                                }}
+                            >
+                                {appName}
+                            </Typography>
+                            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.68)', fontWeight: 700, display: { sm: 'none', md: 'block' } }}>
+                                {t('storefront.tagline', 'Everyday looks, occasion pieces & accessories')}
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    <Stack
+                        direction="row"
+                        spacing={0.5}
+                        sx={{
+                            display: { xs: 'none', lg: 'flex' },
+                            ml: 1,
+                            '& .MuiButton-root': {
+                                color: 'rgba(255,255,255,0.78)',
+                                fontWeight: 800,
+                                px: 1.25,
+                                '&:hover': { color: musicColors.amber, bgcolor: alpha(musicColors.amber, 0.08) },
+                            },
+                        }}
+                    >
+                        <Button component={Link} href={routeWithBase('/products', app_base)} startIcon={<LocalMall fontSize="small" />}>
+                            {t('storefront.shop', 'Shop')}
+                        </Button>
+                        <Button component={Link} href={routeWithBase('/categories', app_base)} startIcon={<Category fontSize="small" />}>
+                            {t('storefront.categories', 'Categories')}
+                        </Button>
+                    </Stack>
+
+                    <Box sx={{ flexGrow: 1 }} />
+                    
+                    <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                        {renderSearch(t('storefront.search_desktop', 'Search dresses, sets, bags...'))}
+                    </Box>
+
+                    <Box sx={{ display: 'flex', gap: { xs: 0.25, sm: 0.5 }, alignItems: 'center' }}>
+                        <IconButton
+                            size="small"
+                            aria-label={t('storefront.support_chat', 'Open support chat')}
+                            component={Link}
+                            href={routeWithBase(auth?.user ? '/chat' : '/login', app_base)}
+                            sx={{ color: musicColors.amber }}
+                        >
+                            <Badge
+                                badgeContent={chat_unread_count || 0}
+                                color="primary"
+                                invisible={!chat_unread_count}
+                                sx={{ '& .MuiBadge-badge': { fontSize: '0.65rem', height: 16, minWidth: 16 } }}
+                            >
+                                <ChatBubbleOutlined sx={{ fontSize: '1.25rem' }} />
+                            </Badge>
+                        </IconButton>
+                        <IconButton
+                            size="small"
+                            component={Link}
+                            href={routeWithBase('/wishlist', app_base)}
+                            aria-label={t('storefront.wishlist', 'Wishlist')}
+                            sx={{ display: { xs: 'none', sm: 'flex' }, color: musicColors.amber }}
+                        >
+                            <Badge
+                                badgeContent={wishCount}
+                                color="primary"
+                                invisible={wishCount === 0}
+                                sx={{ '& .MuiBadge-badge': { fontSize: '0.65rem', height: 16, minWidth: 16 } }}
+                            >
+                                <Favorite sx={{ fontSize: '1.25rem' }} />
+                            </Badge>
+                        </IconButton>
+                        <IconButton 
+                            size="small" 
+                            component={Link}
+                            href={routeWithBase('/cart', app_base)}
+                            aria-label={t('storefront.cart', 'Cart')}
+                            sx={{ color: musicColors.amber }}
+                        >
+                            <Badge
+                                badgeContent={cartCount}
+                                color="primary"
+                                invisible={cartCount === 0}
+                                sx={{ '& .MuiBadge-badge': { fontSize: '0.65rem', height: 16, minWidth: 16 } }}
+                            >
+                                <ShoppingCart sx={{ fontSize: '1.25rem' }} />
+                            </Badge>
+                        </IconButton>
+                        <LanguageSwitcher compact className="storefront-language-switcher" />
+                        <ProfileMenu />
+                    </Box>
+                </Toolbar>
+                <Box sx={{ pb: 1, px: 1, display: { xs: 'block', md: 'none' } }}>
+                    {renderSearch(t('storefront.search_mobile', 'Search dresses, tops, shoes...'))}
+                </Box>
+            </Container>
+        </AppBar>
+    );
+};
+
+export default Navbar;

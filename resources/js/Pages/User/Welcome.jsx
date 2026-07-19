@@ -1,0 +1,726 @@
+import React from 'react';
+import { usePage, Link } from '@/spa/router';
+import { routeWithBase } from '@/Utils/url';
+import {
+    Box,
+    Container,
+    Typography,
+    Button,
+    Stack,
+    Avatar,
+    Chip,
+} from '@mui/material';
+import {
+    ArrowForward,
+    LocalFireDepartment,
+    AutoAwesome,
+    ArticleOutlined,
+    PlayCircle,
+    AccountBalanceWallet,
+    Checkroom,
+    Diamond,
+    LocalMall,
+    Style,
+} from '@mui/icons-material';
+import { alpha, useTheme } from '@mui/material/styles';
+import Navbar from '@/Components/User/Navbar';
+import MobileBottomNav, { MobileBottomNavSpacer } from '@/Components/User/MobileBottomNav';
+import Footer from '@/Components/User/Footer';
+import ProductCard from '@/Components/User/ProductCard';
+import UserBrandHead from '@/Components/User/UserBrandHead';
+import { fashionCategoryVisual } from '@/Components/User/categoryFashionIcons';
+import { blogThumbnailSource } from '@/Utils/blogMedia';
+import { productListGridSx } from '@/Utils/productListGrid';
+import {
+    eyebrowSx,
+    eyebrowSxForTheme,
+    getMusicStoreColors,
+    musicGradientForTheme,
+    sectionShellSxForTheme,
+    storefrontBackgroundSx,
+} from '@/Components/User/musicStoreDesign';
+import { usePhraseTranslation } from '@/Utils/i18n';
+
+const defaultSections = {
+    categories: { title: 'Shop by style', subtitle: 'Find the right pieces for your wardrobe, mood, and occasion.', is_active: true },
+    flash_sale: { title: null, is_active: true },
+    promos: { title: null, is_active: true },
+    best_sellers: { title: null, subtitle: null, is_active: true },
+    blogs: { title: 'Style journal', subtitle: 'Outfit ideas, care tips, gift guides, and campaign stories from the shop.', is_active: true },
+};
+
+const defaultHero = {
+    title: 'Refresh your wardrobe with pieces that feel like you',
+    subtitle: 'Shop fashion, accessories, and occasion-ready edits curated for confident everyday style.',
+    button_label: 'Shop the edit',
+    link_url: '/products',
+    accent_color: null,
+    image_url: null,
+};
+
+const fallbackPromos = [
+    {
+        id: 'editors-picks',
+        title: 'The everyday edit',
+        subtitle: 'Tops, denim, layers, bags, and pieces you will reach for often',
+        link_url: '/products',
+        accent_color: null,
+        image_url: null,
+    },
+    {
+        id: 'new-arrivals',
+        title: 'New-season arrivals',
+        subtitle: 'Fresh dresses, sets, accessories, and statement pieces',
+        link_url: '/products?sort=newest',
+        accent_color: null,
+        image_url: null,
+    },
+];
+
+const isExternal = (href) => /^https?:\/\//i.test(href || '');
+const blockHref = (href, appBase) => {
+    if (!href) return routeWithBase('/products', appBase);
+    return isExternal(href) ? href : routeWithBase(href, appBase);
+};
+
+function blockLinkProps(href, appBase) {
+    const resolved = blockHref(href, appBase);
+    if (isExternal(resolved)) {
+        return { component: 'a', href: resolved, target: '_blank', rel: 'noopener noreferrer' };
+    }
+
+    return { component: Link, href: resolved };
+}
+
+const formatBlogDate = (value) => {
+    if (!value) return '';
+    return new Date(value).toLocaleDateString([], { month: 'short', day: 'numeric' });
+};
+
+function SectionHeader({ eyebrow, title, subtitle, action }) {
+    const theme = useTheme();
+    const musicColors = getMusicStoreColors(theme);
+    const t = usePhraseTranslation();
+
+    return (
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'flex-end' }} spacing={1.25} sx={{ mb: 2 }}>
+            <Box>
+                {eyebrow && <Typography sx={{ ...eyebrowSxForTheme(theme), mb: 0.5 }}>{t(eyebrow)}</Typography>}
+                <Typography variant="h5" sx={{ fontWeight: 950, color: musicColors.ink, lineHeight: 1.12 }}>
+                    {t(title)}
+                </Typography>
+                {subtitle && (
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, maxWidth: 560, fontWeight: 650 }}>
+                        {t(subtitle)}
+                    </Typography>
+                )}
+            </Box>
+            {action}
+        </Stack>
+    );
+}
+
+function HeroFashionArt() {
+    const theme = useTheme();
+    const musicColors = getMusicStoreColors(theme);
+
+    return (
+        <Box
+            sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 2,
+                p: 3,
+                opacity: 0.98,
+            }}
+        >
+            <Box sx={{ alignSelf: 'end', transform: 'rotate(-8deg)', color: musicColors.amber }}>
+                <Checkroom sx={{ fontSize: 154, filter: 'drop-shadow(0 20px 24px rgba(0,0,0,0.28))' }} />
+            </Box>
+            <Stack spacing={2} sx={{ justifyContent: 'center', color: 'rgba(255,255,255,0.9)' }}>
+                <Style sx={{ fontSize: 92, color: musicColors.amber }} />
+                <LocalMall sx={{ fontSize: 110, ml: 5, filter: 'drop-shadow(0 18px 20px rgba(0,0,0,0.24))' }} />
+                <Diamond sx={{ fontSize: 66, color: musicColors.amber, ml: 2 }} />
+            </Stack>
+        </Box>
+    );
+}
+
+function BlogPreviewCard({ post }) {
+    const { app_base, app_settings } = usePage().props;
+    const theme = useTheme();
+    const musicColors = getMusicStoreColors(theme);
+    const thumbnail = blogThumbnailSource(post, app_settings);
+
+    return (
+        <Box
+            component={Link}
+            href={routeWithBase(`/blogs/${post.slug}`, app_base)}
+            sx={{
+                display: 'grid',
+                gridTemplateRows: 'auto 1fr',
+                bgcolor: 'white',
+                border: '1px solid rgba(36,27,24,0.08)',
+                borderRadius: 2,
+                overflow: 'hidden',
+                color: 'inherit',
+                textDecoration: 'none',
+                minHeight: 260,
+                boxShadow: '0 14px 34px rgba(36,27,24,0.06)',
+                '&:hover': { borderColor: musicColors.brass },
+            }}
+        >
+            <Box sx={{ aspectRatio: '16 / 9', bgcolor: 'rgba(244,194,103,0.2)', display: 'grid', placeItems: 'center', overflow: 'hidden', position: 'relative' }}>
+                {thumbnail.url ? (
+                    <Box
+                        component="img"
+                        src={thumbnail.url}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        sx={{
+                            width: thumbnail.type === 'app-icon' ? '46%' : '100%',
+                            height: thumbnail.type === 'app-icon' ? '46%' : '100%',
+                            objectFit: thumbnail.type === 'app-icon' ? 'contain' : 'cover',
+                        }}
+                    />
+                ) : (
+                    <ArticleOutlined sx={{ fontSize: 42, color: musicColors.rosin, opacity: 0.65 }} />
+                )}
+                {post.youtube_video_id && (
+                    <PlayCircle sx={{ position: 'absolute', right: 10, bottom: 10, color: 'white', filter: 'drop-shadow(0 1px 4px rgba(0,0,0,.45))' }} />
+                )}
+            </Box>
+            <Stack spacing={0.75} sx={{ p: 1.5 }}>
+                <Typography variant="caption" color="text.secondary">
+                    {[post.category?.name, formatBlogDate(post.published_at)].filter(Boolean).join(' - ')}
+                </Typography>
+                <Typography variant="subtitle2" sx={{ fontWeight: 900, lineHeight: 1.25 }}>{post.title}</Typography>
+                {post.excerpt && (
+                    <Typography variant="caption" color="text.secondary" sx={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                        {post.excerpt}
+                    </Typography>
+                )}
+            </Stack>
+        </Box>
+    );
+}
+
+function ProductSectionEmpty({ title, subtitle }) {
+    const { app_base } = usePage().props;
+    const theme = useTheme();
+    const musicColors = getMusicStoreColors(theme);
+    const sectionShellSx = sectionShellSxForTheme(theme);
+    const t = usePhraseTranslation();
+
+    return (
+        <Box
+            sx={{
+                ...sectionShellSx,
+                p: { xs: 3, md: 4 },
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', md: 'auto 1fr auto' },
+                gap: { xs: 2, md: 3 },
+                alignItems: 'center',
+            }}
+        >
+            <Box
+                sx={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: 2,
+                    display: 'grid',
+                    placeItems: 'center',
+                    bgcolor: alpha(musicColors.rosin, 0.1),
+                    color: musicColors.rosin,
+                }}
+            >
+                <Checkroom sx={{ fontSize: 34 }} />
+            </Box>
+            <Box>
+                <Typography variant="h6" sx={{ fontWeight: 950, color: musicColors.ink, mb: 0.5 }}>
+                    {t(title)}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 650, maxWidth: 620 }}>
+                    {t(subtitle)}
+                </Typography>
+            </Box>
+            <Button
+                component={Link}
+                href={routeWithBase('/products', app_base)}
+                variant="contained"
+                endIcon={<ArrowForward />}
+                sx={{ fontWeight: 900, justifySelf: { xs: 'stretch', md: 'end' } }}
+            >
+                {t('Browse catalog')}
+            </Button>
+        </Box>
+    );
+}
+
+const Welcome = ({ products = [], productSection = null, categories, flashSaleProducts = [], activeFlashSale = null, flashSaleEvents = [], storefront = {}, latestBlogs = [], paymentMethods = [] }) => {
+    const theme = useTheme();
+    const { app_base } = usePage().props;
+    const t = usePhraseTranslation();
+    const musicColors = getMusicStoreColors(theme);
+    const sectionShellSx = sectionShellSxForTheme(theme);
+    const sections = { ...defaultSections, ...(storefront.sections || {}) };
+    const featuredProducts = Array.isArray(products) ? products : [];
+    const productSectionMeta = {
+        source: 'new_arrivals',
+        title: 'New arrivals in the edit',
+        subtitle: 'Fresh fashion pieces ready for customers to discover.',
+        empty_title: 'No products are ready for the storefront yet',
+        empty_subtitle: 'Create active products with available stock to show a polished customer-facing selection here.',
+        ...(productSection || {}),
+    };
+    const hasConfiguredPromos = Array.isArray(storefront.promos) && storefront.promos.length > 0;
+    const hero = storefront.hero || defaultHero;
+    const heroBackground = hero.accent_color
+        ? `linear-gradient(135deg, ${musicColors.ink} 0%, ${hero.accent_color} 100%)`
+        : musicGradientForTheme(theme);
+    const promos = hasConfiguredPromos
+        ? storefront.promos.filter((promo) => promo.is_active !== false)
+        : fallbackPromos;
+    const defaultAccent = alpha(theme.palette.primary.main, 0.12);
+    const visibleFlashSaleEvents = Array.isArray(flashSaleEvents) && flashSaleEvents.length > 0
+        ? flashSaleEvents
+        : activeFlashSale && flashSaleProducts.length > 0
+            ? [{ ...activeFlashSale, products: flashSaleProducts }]
+            : [];
+
+    const displayCategories = categories.map((cat, index) => {
+        const visual = fashionCategoryVisual(cat, index);
+
+        return {
+            ...cat,
+            Icon: visual.Icon,
+            glyph: visual.glyph,
+            imageUrl: visual.imageUrl,
+            color: visual.accent || defaultAccent,
+        };
+    });
+
+    return (
+        <Box
+            className="user-storefront"
+            sx={{
+                minHeight: '100dvh',
+                display: 'flex',
+                flexDirection: 'column',
+                ...storefrontBackgroundSx(theme),
+            }}
+        >
+            <UserBrandHead title="Home" />
+
+            <Navbar />
+
+            {hero.is_active !== false && (
+                <Container maxWidth="lg" sx={{ mt: { xs: 2, md: 3 } }}>
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.05fr) minmax(300px, 0.95fr)' },
+                            gap: 0,
+                            borderRadius: 2,
+                            overflow: 'hidden',
+                            background: heroBackground,
+                            minHeight: { xs: 420, sm: 440, md: 390, lg: 420 },
+                            position: 'relative',
+                            boxShadow: '0 24px 70px rgba(36, 27, 24, 0.22)',
+                            border: '1px solid rgba(244,194,103,0.24)',
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                position: 'absolute',
+                                inset: 0,
+                                opacity: 0.16,
+                                backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,255,255,0.55) 58px 59px), repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,0.28) 34px 35px)',
+                            }}
+                        />
+                        <Box
+                            sx={{
+                                p: { xs: 3, sm: 4, md: 5.5 },
+                                display: 'flex',
+                                flexDirection: 'column',
+                                justifyContent: 'flex-start',
+                                color: 'white',
+                                position: 'relative',
+                                zIndex: 1,
+                                minWidth: 0,
+                            }}
+                        >
+                            <Typography sx={{ ...eyebrowSx, color: musicColors.amber, mb: 1 }}>
+                                {t('Fashion store')}
+                            </Typography>
+                            <Typography
+                                variant="h2"
+                                sx={{
+                                    fontWeight: 950,
+                                    fontSize: { xs: '2rem', sm: '2.45rem', md: '3.35rem', lg: '3.65rem' },
+                                    mb: 1.25,
+                                    lineHeight: 1.04,
+                                    maxWidth: { xs: '100%', md: 660 },
+                                    overflowWrap: 'break-word',
+                                }}
+                            >
+                                {t(hero.title || defaultHero.title)}
+                            </Typography>
+                            <Typography variant="body1" sx={{ opacity: 0.88, mb: 3, maxWidth: 500, fontWeight: 600 }}>
+                                {t(hero.subtitle || defaultHero.subtitle)}
+                            </Typography>
+                            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} alignItems={{ xs: 'stretch', sm: 'center' }}>
+                                <Button
+                                    {...blockLinkProps(hero.link_url || '/products', app_base)}
+                                    variant="contained"
+                                    endIcon={<ArrowForward />}
+                                    sx={{
+                                        bgcolor: musicColors.amber,
+                                        color: musicColors.ink,
+                                        px: 3,
+                                        py: 1.25,
+                                        fontWeight: 900,
+                                        '&:hover': { bgcolor: musicColors.amber },
+                                    }}
+                                >
+                                    {t(hero.button_label || defaultHero.button_label)}
+                                </Button>
+                                <Button
+                                    component={Link}
+                                    href={routeWithBase('/categories', app_base)}
+                                    variant="outlined"
+                                    sx={{
+                                        borderColor: 'rgba(255,255,255,0.36)',
+                                        color: 'white',
+                                        px: 2.5,
+                                        py: 1.25,
+                                        fontWeight: 850,
+                                        '&:hover': { borderColor: musicColors.amber, bgcolor: alpha(musicColors.amber, 0.08) },
+                                    }}
+                                >
+                                    {t('Browse categories')}
+                                </Button>
+                            </Stack>
+                            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 3 }}>
+                                    {['Dresses', 'Tops', 'Bags', 'Shoes'].map((label) => (
+                                    <Chip
+                                        key={label}
+                                        label={t(label)}
+                                        size="small"
+                                        sx={{
+                                            color: 'white',
+                                            border: '1px solid rgba(255,255,255,0.2)',
+                                            bgcolor: 'rgba(255,255,255,0.08)',
+                                            fontWeight: 800,
+                                        }}
+                                    />
+                                ))}
+                            </Stack>
+                        </Box>
+                        <Box
+                            sx={{
+                                display: {
+                                    xs: hero.image_url ? 'block' : 'none',
+                                    md: 'flex',
+                                },
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                bgcolor: hero.image_url ? 'transparent' : 'rgba(0,0,0,0.1)',
+                                position: 'relative',
+                                overflow: 'hidden',
+                                minHeight: { xs: 220, sm: 280, md: 360, lg: 420 },
+                            }}
+                        >
+                            {hero.image_url ? (
+                                <Box component="img" src={hero.image_url} alt="" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                            ) : (
+                                <HeroFashionArt />
+                            )}
+                        </Box>
+                    </Box>
+                </Container>
+            )}
+
+            {sections.categories?.is_active !== false && (
+                <Container maxWidth="lg" sx={{ mt: 4 }}>
+                    <SectionHeader
+                        eyebrow="Departments"
+                        title={sections.categories?.title || 'Shop by style'}
+                        subtitle={sections.categories?.subtitle}
+                        action={(
+                            <Button
+                                component={Link}
+                                href={routeWithBase('/categories', app_base)}
+                                size="small"
+                                endIcon={<ArrowForward />}
+                                sx={{ color: musicColors.rosin, fontWeight: 900 }}
+                            >
+                                {t('View all')}
+                            </Button>
+                        )}
+                    />
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: {
+                                xs: 'repeat(4, minmax(0, 1fr))',
+                                sm: 'repeat(6, minmax(0, 1fr))',
+                                md: 'repeat(8, minmax(0, 1fr))',
+                            },
+                            gap: { xs: 1.25, sm: 2 },
+                        }}
+                    >
+                        {displayCategories.map((cat) => (
+                            <Stack
+                                key={cat.id}
+                                alignItems="center"
+                                spacing={0.75}
+                                sx={{
+                                    cursor: 'pointer',
+                                    textDecoration: 'none',
+                                    color: 'inherit',
+                                    p: 1,
+                                    borderRadius: 2,
+                                    '&:hover': { bgcolor: 'rgba(36,27,24,0.04)' },
+                                }}
+                                component={Link}
+                                href={routeWithBase(`/categories/${cat.slug}`, app_base)}
+                            >
+                                <Avatar
+                                    src={cat.imageUrl || undefined}
+                                    sx={{
+                                        width: { xs: 48, md: 64 },
+                                        height: { xs: 48, md: 64 },
+                                        bgcolor: cat.color || 'rgba(242,201,212,0.28)',
+                                        fontSize: '1.25rem',
+                                        borderRadius: 2,
+                                        color: musicColors.rosin,
+                                        border: '1px solid rgba(36,27,24,0.08)',
+                                        '& img': { objectFit: 'cover' },
+                                        '&:hover': { transform: 'translateY(-2px)', transition: '0.2s' },
+                                    }}
+                                >
+                                        {cat.glyph || <cat.Icon fontSize="small" />}
+                                </Avatar>
+                                <Typography
+                                    variant="caption"
+                                    sx={{
+                                        fontWeight: 700,
+                                        fontSize: '0.7rem',
+                                        textAlign: 'center',
+                                        lineHeight: 1.2,
+                                        width: '100%',
+                                        display: '-webkit-box',
+                                        WebkitLineClamp: 2,
+                                        WebkitBoxOrient: 'vertical',
+                                        overflow: 'hidden',
+                                    }}
+                                >
+                                    {cat.name}
+                                </Typography>
+                            </Stack>
+                        ))}
+                    </Box>
+                </Container>
+            )}
+
+            {sections.flash_sale?.is_active !== false && visibleFlashSaleEvents.map((sale) => {
+                const saleProducts = Array.isArray(sale.products) ? sale.products : [];
+                if (saleProducts.length === 0) return null;
+
+                return (
+                    <Container key={sale.id || sale.name} maxWidth="lg" sx={{ mt: 4 }}>
+                        <Box sx={{ ...sectionShellSx, p: { xs: 1.5, sm: 2.25 } }}>
+                            <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={1.25} sx={{ mb: 2 }}>
+                                <Stack direction="row" spacing={1} alignItems="center" useFlexGap flexWrap="wrap">
+                                    <LocalFireDepartment sx={{ fontSize: '1.35rem', color: musicColors.rosin }} />
+                                    <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+                                        {sale.name || sections.flash_sale?.title || 'Limited-time style deals'}
+                                    </Typography>
+                                    {sale.ends_at && (
+                                        <Chip
+                                            label={`${t('Ends')} ${new Date(sale.ends_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`}
+                                            color="primary"
+                                            size="small"
+                                            sx={{ height: 20, fontSize: '0.65rem', fontWeight: 800 }}
+                                        />
+                                    )}
+                                </Stack>
+                                <Button component={Link} href={routeWithBase('/products?flash_sale=1', app_base)} size="small" endIcon={<ArrowForward />} sx={{ color: musicColors.rosin, fontWeight: 900 }}>
+                                    {t('More deals')}
+                                </Button>
+                            </Stack>
+                            <Box sx={{ ...productListGridSx }}>
+                                {saleProducts.slice(0, 4).map((product) => (
+                                    <ProductCard key={product.id} product={product} />
+                                ))}
+                            </Box>
+                        </Box>
+                    </Container>
+                );
+            })}
+
+            {sections.promos?.is_active !== false && promos.length > 0 && (
+                <Container maxWidth="lg" sx={{ mt: 4 }}>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: `repeat(${Math.min(promos.length, 2)}, 1fr)` }, gap: 2 }}>
+                        {promos.slice(0, 2).map((promo, index) => (
+                            <Box
+                                key={promo.id || promo.key || index}
+                                {...blockLinkProps(promo.link_url || '/products', app_base)}
+                                sx={{
+                                    position: 'relative',
+                                    minHeight: 132,
+                                    p: { xs: 2, md: 2.5 },
+                                    borderRadius: 2,
+                                    bgcolor: promo.accent_color || musicColors.sheet,
+                                    border: '1px solid rgba(36,27,24,0.08)',
+                                    boxShadow: '0 16px 44px rgba(36, 27, 24, 0.07)',
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                    cursor: 'pointer',
+                                    textDecoration: 'none',
+                                    color: 'inherit',
+                                    overflow: 'hidden',
+                                }}
+                            >
+                                {promo.image_url ? (
+                                    <Box component="img" src={promo.image_url} alt="" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.24 }} />
+                                ) : null}
+                                <Box sx={{ position: 'relative', zIndex: 1 }}>
+                                    <Typography sx={{ ...eyebrowSxForTheme(theme), mb: 0.5 }}>{t('Curated edit')}</Typography>
+                                    <Typography variant="h6" sx={{ fontWeight: 950, color: musicColors.ink, lineHeight: 1.1 }}>{t(promo.title)}</Typography>
+                                    <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 650, mt: 0.75, maxWidth: 350 }}>{t(promo.subtitle)}</Typography>
+                                </Box>
+                                <AutoAwesome sx={{ position: 'relative', zIndex: 1, fontSize: 34, color: musicColors.brass }} />
+                            </Box>
+                        ))}
+                    </Box>
+                </Container>
+            )}
+
+            {sections.best_sellers?.is_active !== false && (
+                <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+                    <SectionHeader
+                        eyebrow={productSectionMeta.source === 'best_sellers' ? 'Best sellers' : 'Shop highlights'}
+                        title={sections.best_sellers?.title || productSectionMeta.title}
+                        subtitle={sections.best_sellers?.subtitle || productSectionMeta.subtitle}
+                    />
+                    {featuredProducts.length > 0 ? (
+                        <Box sx={{ ...productListGridSx }}>
+                            {featuredProducts.map((product) => (
+                                <ProductCard key={product.id} product={product} />
+                            ))}
+                        </Box>
+                    ) : (
+                        <ProductSectionEmpty
+                            title={productSectionMeta.empty_title}
+                            subtitle={productSectionMeta.empty_subtitle}
+                        />
+                    )}
+                </Container>
+            )}
+
+            {sections.blogs?.is_active !== false && latestBlogs.length > 0 && (
+                <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+                    <SectionHeader
+                        eyebrow="Learn"
+                        title={sections.blogs?.title || 'Style journal'}
+                        subtitle={sections.blogs?.subtitle}
+                        action={(
+                            <Button
+                                component={Link}
+                                href={routeWithBase('/blogs', app_base)}
+                                size="small"
+                                endIcon={<ArrowForward />}
+                                sx={{ color: musicColors.rosin, fontWeight: 900 }}
+                            >
+                                {t('View all')}
+                            </Button>
+                        )}
+                    />
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: 2 }}>
+                        {latestBlogs.slice(0, 3).map((post) => <BlogPreviewCard key={post.id} post={post} />)}
+                    </Box>
+                </Container>
+            )}
+
+            {paymentMethods.length > 0 && (
+                <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+                    <SectionHeader
+                        eyebrow="Checkout"
+                        title="Easy payment options"
+                        subtitle="Manual transfer accounts are available at checkout."
+                        action={(
+                            <Button
+                                component={Link}
+                                href={routeWithBase('/checkout', app_base)}
+                                size="small"
+                                endIcon={<ArrowForward />}
+                                sx={{ color: musicColors.rosin, fontWeight: 900 }}
+                            >
+                                {t('Checkout')}
+                            </Button>
+                        )}
+                    />
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }, gap: 1.5 }}>
+                        {paymentMethods.map((method) => (
+                            <Stack
+                                key={method.id}
+                                direction="row"
+                                spacing={1.25}
+                                alignItems="center"
+                                sx={{
+                                    bgcolor: musicColors.sheet,
+                                    border: '1px solid rgba(36,27,24,0.08)',
+                                    borderRadius: 2,
+                                    p: 1.25,
+                                    minWidth: 0,
+                                }}
+                            >
+                                <Box
+                                    sx={{
+                                        width: 40,
+                                        height: 40,
+                                        borderRadius: 1,
+                                        bgcolor: alpha(theme.palette.primary.main, 0.08),
+                                        display: 'grid',
+                                        placeItems: 'center',
+                                        overflow: 'hidden',
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    {method.icon_url ? (
+                                        <Box component="img" src={method.icon_url} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    ) : (
+                                        <AccountBalanceWallet color="primary" fontSize="small" />
+                                    )}
+                                </Box>
+                                <Box sx={{ minWidth: 0 }}>
+                                    <Typography variant="body2" sx={{ fontWeight: 900 }} noWrap>
+                                        {method.banking_service}
+                                    </Typography>
+                                    <Typography variant="caption" color="text.secondary" display="block" noWrap>
+                                        {method.account_name}
+                                    </Typography>
+                                    <Typography variant="caption" sx={{ fontWeight: 800 }} display="block" noWrap>
+                                        {method.account_no}
+                                    </Typography>
+                                </Box>
+                            </Stack>
+                        ))}
+                    </Box>
+                </Container>
+            )}
+
+            <Footer />
+            <MobileBottomNavSpacer />
+            <MobileBottomNav />
+        </Box>
+    );
+};
+
+export default Welcome;

@@ -1,0 +1,371 @@
+/* Shared storefront polish. Tailwind directives removed. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Noto Sans Myanmar', 'Roboto', sans-serif;
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  background: #f6f8f8;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+#app {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.MuiContainer-root {
+  min-width: 0;
+}
+
+.MuiCard-root,
+.MuiPaper-root {
+  max-width: 100%;
+}
+
+.MuiTypography-root {
+  overflow-wrap: anywhere;
+}
+
+.MuiButton-root {
+  min-width: 0;
+}
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 5px 3px 7px;
+  border: 1px solid rgb(15 23 42 / 12%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 8px 22px rgb(15 23 42 / 8%);
+  font-family: 'Poppins', 'Noto Sans Myanmar', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.language-switcher-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgb(244 194 103 / 18%);
+  color: #8a5a12;
+  font-size: 15px;
+}
+
+.language-switcher-label {
+  white-space: nowrap;
+}
+
+.language-switcher select {
+  max-width: 110px;
+  min-height: 26px;
+  padding: 3px 24px 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #1f1714;
+  font: inherit;
+  cursor: pointer;
+}
+
+.language-switcher select:focus {
+  outline: 2px solid rgb(244 194 103 / 40%);
+  outline-offset: 2px;
+}
+
+.language-switcher select option {
+  color: #1f1714;
+  background: #fff;
+}
+
+.storefront-language-switcher {
+  color: #f4c267;
+  border-color: rgb(244 194 103 / 30%);
+  background: rgb(255 255 255 / 10%);
+  box-shadow: none;
+}
+
+.storefront-language-switcher .language-switcher-icon {
+  background: rgb(244 194 103 / 20%);
+  color: #f4c267;
+}
+
+.storefront-language-switcher select {
+  color: #f4c267;
+}
+
+.pos-language-switcher {
+  min-height: 30px;
+  border-color: rgb(15 23 42 / 12%);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: none;
+}
+
+.pos-language-switcher .language-switcher-icon {
+  background: rgb(214 51 132 / 12%);
+  color: #D63384;
+}
+
+.pos-language-switcher select {
+  max-width: 86px;
+  color: #1f2937;
+}
+
+@media (max-width: 420px) {
+  .storefront-language-switcher {
+    padding-inline: 4px;
+  }
+
+  .storefront-language-switcher .language-switcher-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
+  }
+
+  .storefront-language-switcher select {
+    max-width: 70px;
+  }
+}
+
+.MuiDialog-paper {
+  max-width: calc(100vw - 24px);
+}
+
+.crop-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(10 19 24 / 42%);
+}
+
+.crop-modal {
+  width: min(590px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(15 23 42 / 10%);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(15 23 42 / 16%), 0 4px 14px rgb(15 23 42 / 8%);
+  color: #172033;
+  font-family: Inter, 'Noto Sans Myanmar', Roboto, system-ui, sans-serif;
+}
+
+.crop-modal .drawer-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgb(15 23 42 / 10%);
+}
+
+.crop-modal .drawer-header h2,
+.crop-modal .drawer-header p {
+  margin: 0;
+}
+
+.crop-modal .eyebrow {
+  margin: 0 0 3px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #D63384;
+}
+
+.crop-modal .icon-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgb(15 23 42 / 10%);
+  border-radius: 6px;
+  background: #fff;
+  color: #69768a;
+  cursor: pointer;
+}
+
+.crop-modal .icon-btn.small {
+  width: 30px;
+  height: 30px;
+}
+
+.crop-modal .crop-area {
+  position: relative;
+  height: min(58vh, 420px);
+  min-height: 260px;
+  flex: 0 1 auto;
+  overflow: hidden;
+  background: #1a222d;
+}
+
+.crop-modal .crop-zoom {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-top: 1px solid rgb(15 23 42 / 10%);
+}
+
+.crop-modal .form-field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.crop-modal .form-field span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #69768a;
+}
+
+.crop-modal .crop-zoom input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: #D63384;
+}
+
+.crop-modal .modal-actions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgb(15 23 42 / 10%);
+}
+
+.crop-modal .btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.crop-modal .btn.primary {
+  background: #D63384;
+  border-color: #D63384;
+  color: #fff;
+}
+
+.crop-modal .btn.secondary {
+  background: #fff;
+  border-color: rgb(15 23 42 / 10%);
+  color: #172033;
+}
+
+@media (max-width: 600px) {
+  .MuiContainer-root {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .MuiToolbar-root {
+    min-width: 0;
+  }
+
+  .MuiIconButton-root {
+    padding: 7px;
+  }
+
+  .MuiButton-root {
+    min-height: 36px;
+  }
+
+  .MuiPagination-ul {
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .MuiPaginationItem-root {
+    min-width: 30px;
+    height: 30px;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  .crop-modal-backdrop {
+    padding: 10px;
+  }
+
+  .crop-modal {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .crop-modal .crop-area {
+    height: min(52vh, 340px);
+    min-height: 220px;
+  }
+
+  .crop-modal .drawer-header,
+  .crop-modal .crop-zoom,
+  .crop-modal .modal-actions {
+    padding: 12px;
+  }
+
+  .crop-modal .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .crop-modal .modal-actions .btn {
+    flex: 1;
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 380px) {
+  .MuiContainer-root {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .MuiBottomNavigationAction-root {
+    min-width: 0 !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .MuiBottomNavigationAction-label {
+    font-size: 0.58rem !important;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fashion store app icon">
+  <defs>
+    <linearGradient id="bg" x1="74" y1="38" x2="430" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171416"/>
+      <stop offset="1" stop-color="#D63384"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="178" fill="#fffaf7" opacity=".13"/>
+  <path fill="#fffaf7" d="M159 206c0-23 19-42 42-42h18c9-43 47-75 92-75s83 32 92 75h16c23 0 42 19 42 42v186c0 23-19 42-42 42H201c-23 0-42-19-42-42V206Zm98-42h108c-8-22-29-38-54-38s-46 16-54 38Zm-56 38c-3 0-6 3-6 6v182c0 3 3 6 6 6h218c3 0 6-3 6-6V208c0-3-3-6-6-6h-12v36c0 10-8 18-18 18s-18-8-18-18v-36H251v36c0 10-8 18-18 18s-18-8-18-18v-36h-14Z"/>
+  <path fill="#f2c9d4" d="M249 295h123v32H249v-32Zm0 55h84v32h-84v-32Zm-74-55h44v87h-44v-87Z" opacity=".96"/>
+</svg>
