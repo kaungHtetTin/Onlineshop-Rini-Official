@@ -19,7 +19,10 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => array_filter(array_map('trim', explode(',', env(
+        'CORS_ALLOWED_ORIGINS',
+        'https://www.rinihouse.com,http://localhost,http://127.0.0.1'
+    )))),
 
     'allowed_origins_patterns' => [],
 

@@ -1,4 +1,11 @@
 <?php
-    header('Location: /public', true, 302);
-    exit;
-?>
+
+$target = 'public/';
+$query = $_SERVER['QUERY_STRING'] ?? '';
+
+if ($query !== '') {
+    $target .= '?'.$query;
+}
+
+header('Location: '.$target, true, 302);
+exit;
