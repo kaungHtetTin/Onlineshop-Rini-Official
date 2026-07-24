@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import axios from 'axios';
 import { Head, Link, useForm } from '@/spa/router';
 import AdminLayout from '@/Layouts/AdminLayout';
 import Icon from '@/Components/Admin/icons';
@@ -68,6 +69,17 @@ export default function Create({ categories, app_base }) {
     };
 
     const removeSku = (index) => setData('skus', refreshSkuCodes(data.skus.filter((_, i) => i !== index)));
+
+    const generateBarcode = async (index) => {
+        const reserved = data.skus
+            .map((sku, skuIndex) => (skuIndex === index ? null : sku.barcode))
+            .filter(Boolean);
+        const response = await axios.get(routeWithBase('/admin/products/barcode/generate', app_base), {
+            params: { reserved },
+        });
+
+        updateSku(index, { barcode: response.data.barcode });
+    };
 
     const handleImageChange = (e) => {
         const files = Array.from(e.target.files);
@@ -206,6 +218,7 @@ export default function Create({ categories, app_base }) {
                         ));
                         setData('skus', refreshSkuCodes(nextSkus));
                     }}
+                    onGenerateBarcode={generateBarcode}
                     onSkuStructureChange={(skus, nextOptions) => setData('skus', refreshSkuCodes(skus, data.name, namesFromOptions(nextOptions)))}
                 />
             </form>

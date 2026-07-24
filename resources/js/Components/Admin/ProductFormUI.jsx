@@ -31,6 +31,7 @@ export default function ProductFormUI({
     setImageKeyForSku,
     onProductNameChange,
     onRegenerateSku,
+    onGenerateBarcode,
     onSkuStructureChange,
 }) {
     const t = usePhraseTranslation();
@@ -360,7 +361,20 @@ export default function ProductFormUI({
                                     </label>
                                     <label className="form-field">
                                         <span>{t('Barcode')}</span>
-                                        <input value={v.barcode} onChange={(e) => onUpdateSku(idx, { barcode: e.target.value })} />
+                                        <div className="field-with-action">
+                                            <input value={v.barcode} onChange={(e) => onUpdateSku(idx, { barcode: e.target.value })} />
+                                            <button
+                                                type="button"
+                                                className="icon-btn"
+                                                onClick={() => onGenerateBarcode(idx)}
+                                                aria-label={t('Generate barcode')}
+                                                title={t('Generate barcode')}
+                                                disabled={processing}
+                                            >
+                                                <Icon name="barcode" size={16} />
+                                            </button>
+                                        </div>
+                                        {errors[`skus.${idx}.barcode`] && <small style={{ color: '#ce4444' }}>{errors[`skus.${idx}.barcode`]}</small>}
                                     </label>
                                     <label className="form-field">
                                         <span>{t('Original price')}</span>
