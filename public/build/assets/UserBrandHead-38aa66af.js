@@ -1,0 +1,1 @@
+import{u as p,a as i,b as o,H as c}from"./app-0eff4ec9.js";import{P as d}from"./PwaHeadTags-e68f55f2.js";function u({title:t}){const{app_settings:a}=p().props,n=i(),s=(a==null?void 0:a.app_name)||"Maison Mode",e=n(t),r=e?`${e} | ${s}`:s;return o(c,{title:r,children:o(d,{})})}export{u as U};
