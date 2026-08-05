@@ -71,8 +71,8 @@ export const sectionShellSxForTheme = (theme) => {
 export const eyebrowSx = {
     color: fashionStoreColors.merlot,
     fontSize: '0.68rem',
-    fontWeight: 900,
-    letterSpacing: 0,
+    fontWeight: 700,
+    letterSpacing: '0.06em',
     textTransform: 'uppercase',
 };
 
@@ -86,7 +86,7 @@ export const softButtonSx = (theme) => ({
     borderColor: alpha(theme.palette.primary.main, 0.28),
     color: fashionStoreColors.ink,
     bgcolor: fashionStoreColors.pearl,
-    fontWeight: 850,
+    fontWeight: 700,
     '&:hover': {
         borderColor: theme.palette.primary.main,
         bgcolor: alpha(theme.palette.primary.main, 0.08),

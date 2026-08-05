@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title description">
+  <title id="title">Product image coming soon</title>
+  <desc id="description">A simple fashion shopping bag placeholder.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf7"/>
+      <stop offset="1" stop-color="#f5f0e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#background)"/>
+  <circle cx="400" cy="400" r="150" fill="#fff" stroke="#e8d5dc" stroke-width="10"/>
+  <path d="M315 370h170l24 180H291l24-180Z" fill="#D63384" opacity=".92"/>
+  <path d="M350 378c0-50 22-88 50-88s50 38 50 88" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+  <path d="M360 452c24 26 56 26 80 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <text x="400" y="640" text-anchor="middle" fill="#6d6462" font-family="Arial, sans-serif" font-size="30">Image coming soon</text>
+</svg>

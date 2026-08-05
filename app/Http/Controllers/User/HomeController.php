@@ -50,7 +50,7 @@ class HomeController extends Controller
             'source' => $latestProducts->isNotEmpty() ? 'new_arrivals' : 'empty',
             'title' => $latestProducts->isNotEmpty() ? 'New arrivals on the wall' : 'Ready for your first products',
             'subtitle' => $latestProducts->isNotEmpty()
-                ? 'No paid sales history yet, so we are featuring the newest instruments and gear in stock.'
+                ? 'No paid sales history yet, so we are featuring the newest fashion arrivals in stock.'
                 : 'Add instruments, accessories, and stock from the admin panel to start filling this section.',
             'empty_title' => 'No products are ready for the storefront yet',
             'empty_subtitle' => 'Create active products with available stock to show a polished customer-facing selection here.',
