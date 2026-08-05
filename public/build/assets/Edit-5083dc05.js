@@ -1,1 +1,0 @@
-import{b as t}from"./app-f280269e.js";import a from"./Form-7d7ff07a.js";import"./AdminFlash-f91b9de5.js";function l({productOptions:o,flashSale:r}){return t(a,{productOptions:o,flashSale:r,mode:"edit"})}export{l as default};

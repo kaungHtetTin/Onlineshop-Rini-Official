@@ -1,1 +1,0 @@
-import{b as o}from"./app-f280269e.js";import t from"./Form-93b58bcd.js";import"./AdminFlash-f91b9de5.js";import"./CropImageModal-954b63bb.js";function p(r){return o(t,{...r,mode:"create"})}export{p as default};
