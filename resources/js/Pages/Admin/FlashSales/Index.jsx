@@ -51,7 +51,11 @@ export default function FlashSalesIndex({ flashSales, filters }) {
     };
 
     const remove = (sale) => {
-        if (!confirm(t('Delete flash sale ":name"?', { name: sale.name }))) return;
+        const unitsSold = sale.items.reduce((sum, item) => sum + Number(item.sold_count || 0), 0);
+        const prompt = unitsSold > 0
+            ? t('Deactivate flash sale ":name"? Sales history will be preserved.', { name: sale.name })
+            : t('Delete flash sale ":name"?', { name: sale.name });
+        if (!confirm(prompt)) return;
         router.delete(routeWithBase(`/admin/flash-sales/${sale.id}`, app_base), { preserveScroll: true });
     };
 
@@ -119,7 +123,9 @@ export default function FlashSalesIndex({ flashSales, filters }) {
                             ) : flashSales.data.map((sale) => (
                                 <tr key={sale.id}>
                                     <td>
-                                        <strong>{sale.name}</strong>
+                                        <Link className="table-primary-link" href={routeWithBase(`/admin/flash-sales/${sale.id}`, app_base)}>
+                                            {sale.name}
+                                        </Link>
                                         <small className="muted" style={{ display: 'block' }}>
                                             {sale.items.slice(0, 2).map((item) => item.sku?.product?.name).filter(Boolean).join(', ')}
                                             {sale.items.length > 2 ? ` ${t('+:count more', { count: sale.items.length - 2 })}` : ''}
@@ -143,6 +149,13 @@ export default function FlashSalesIndex({ flashSales, filters }) {
                                     </td>
                                     <td>
                                         <div className="inline-actions">
+                                            <Link
+                                                className="icon-btn small"
+                                                href={routeWithBase(`/admin/flash-sales/${sale.id}`, app_base)}
+                                                aria-label={t('View flash sale')}
+                                            >
+                                                <Icon name="eye" size={13} />
+                                            </Link>
                                             <Link
                                                 className="icon-btn small"
                                                 href={routeWithBase(`/admin/flash-sales/${sale.id}/edit`, app_base)}

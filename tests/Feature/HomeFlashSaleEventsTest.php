@@ -10,7 +10,6 @@ use App\Models\Product;
 use App\Models\Sku;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
-use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class HomeFlashSaleEventsTest extends TestCase
@@ -35,16 +34,14 @@ class HomeFlashSaleEventsTest extends TestCase
         $this->flashSaleWithItem($lunchSku, 'Lunch Sale', '2026-07-16 09:00:00', '2026-07-16 13:00:00');
         $this->flashSaleWithItem($morningSku, 'Morning Sale', '2026-07-16 10:00:00', '2026-07-16 14:00:00');
 
-        $this->get('/')
+        $this->getJson('/', ['X-SPA' => 'true'])
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('User/Welcome')
-                ->has('flashSaleEvents', 2)
-                ->where('flashSaleEvents.0.name', 'Morning Sale')
-                ->where('flashSaleEvents.0.products.0.name', 'Morning Sale Product')
-                ->where('flashSaleEvents.1.name', 'Lunch Sale')
-                ->where('flashSaleEvents.1.products.0.name', 'Lunch Sale Product')
-            );
+            ->assertJsonPath('component', 'User/Welcome')
+            ->assertJsonCount(2, 'props.flashSaleEvents')
+            ->assertJsonPath('props.flashSaleEvents.0.name', 'Morning Sale')
+            ->assertJsonPath('props.flashSaleEvents.0.products.0.name', 'Morning Sale Product')
+            ->assertJsonPath('props.flashSaleEvents.1.name', 'Lunch Sale')
+            ->assertJsonPath('props.flashSaleEvents.1.products.0.name', 'Lunch Sale Product');
     }
 
     private function productWithStock(string $name, Location $location): array

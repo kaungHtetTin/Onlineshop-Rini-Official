@@ -9,6 +9,14 @@ class AdminSessionCookieTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_rini_session_cookies_do_not_collide_with_the_musical_store_project(): void
+    {
+        $this->assertSame('onlineshop_rini_session', config('session.cookie'));
+        $this->assertSame('onlineshop_rini_admin_session', config('session.admin_cookie'));
+        $this->assertNotSame('musical_store_session', config('session.cookie'));
+        $this->assertNotSame('musical_store_admin_session', config('session.admin_cookie'));
+    }
+
     public function test_admin_request_recovers_from_an_empty_admin_cookie_name(): void
     {
         config([

@@ -1,0 +1,1 @@
+import{b as o}from"./app-2fff80e6.js";import t from"./Form-6fecfb01.js";import"./AdminFlash-1bc7573b.js";import"./WizardSkuCatalog-a9d19ec5.js";import"./formatErrorMessage-ae84bff6.js";function l({productOptions:r}){return o(t,{productOptions:r,mode:"create"})}export{l as default};
