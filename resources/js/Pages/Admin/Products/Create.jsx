@@ -232,6 +232,7 @@ export default function Create({ categories, app_base }) {
                     setPendingFiles([]);
                 }}
                 aspect={3 / 4}
+                maxSizeBytes={250 * 1024}
                 allowRotation
             />
         </AdminLayout>

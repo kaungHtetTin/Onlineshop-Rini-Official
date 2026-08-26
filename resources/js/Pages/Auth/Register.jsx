@@ -180,7 +180,6 @@ export default function Register({ error, googleAuthAvailable = false }) {
                         </Stack>
                     </form>
 
-                    {googleAuthAvailable && <>
                     <Box sx={{ my: '24px' }}>
                         <Divider>
                             <Typography variant="caption" color="text.secondary">
@@ -192,9 +191,10 @@ export default function Register({ error, googleAuthAvailable = false }) {
                     <Button
                         fullWidth
                         component="a"
-                        href={routeWithBase('/auth/google', app_base)}
+                        href={googleAuthAvailable ? routeWithBase('/auth/google', app_base) : undefined}
                         variant="outlined"
                         startIcon={<GoogleIcon />}
+                        disabled={!googleAuthAvailable}
                         sx={{
                             py: 1,
                             borderColor: '#ddd',
@@ -204,7 +204,12 @@ export default function Register({ error, googleAuthAvailable = false }) {
                     >
                         Google
                     </Button>
-                    </>}
+
+                    {!googleAuthAvailable && (
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.25 }}>
+                            {t('Add Google OAuth credentials in .env to enable this button.')}
+                        </Typography>
+                    )}
 
                     <Typography variant="body2" color="text.secondary" sx={{ mt: '24px' }}>
                         {t('Already have an account?')}{' '}

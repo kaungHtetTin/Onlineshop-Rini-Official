@@ -13,7 +13,7 @@ const rotatedSize = (width, height, rotation) => {
     };
 };
 
-async function getCroppedImg(imageSrc, pixelCrop, rotation = 0, outputType = 'image/webp') {
+async function getCroppedImg(imageSrc, pixelCrop, rotation = 0, outputType = 'image/webp', maxSizeBytes) {
     const image = await createImage(imageSrc);
     const rotatedCanvas = document.createElement('canvas');
     const rotatedContext = rotatedCanvas.getContext('2d');
@@ -47,7 +47,7 @@ async function getCroppedImg(imageSrc, pixelCrop, rotation = 0, outputType = 'im
         pixelCrop.height,
     );
 
-    return compressCanvasImage(canvas, { preferredType: outputType });
+    return compressCanvasImage(canvas, { preferredType: outputType, maxSizeBytes });
 }
 
 const createImage = (url) =>
@@ -76,6 +76,7 @@ export default function CropImageModal({
     title = 'Crop image',
     ratioLabel = null,
     outputType = 'image/webp',
+    maxSizeBytes,
     allowRotation = false,
 }) {
     const t = usePhraseTranslation();
@@ -104,7 +105,7 @@ export default function CropImageModal({
         try {
             setProcessing(true);
             setError(null);
-            const croppedImage = await getCroppedImg(image, croppedAreaPixels, rotation, outputType);
+            const croppedImage = await getCroppedImg(image, croppedAreaPixels, rotation, outputType, maxSizeBytes);
             onCropComplete(croppedImage);
         } catch (e) {
             console.error(e);

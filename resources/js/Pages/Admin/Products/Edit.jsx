@@ -243,6 +243,7 @@ export default function Edit({ product, categories, app_base }) {
                     setPendingFiles([]);
                 }}
                 aspect={3 / 4}
+                maxSizeBytes={250 * 1024}
                 allowRotation
             />
         </AdminLayout>

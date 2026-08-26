@@ -1,0 +1,1 @@
+import{b as t}from"./app-5390c7c4.js";import m from"./Form-a1090eba.js";import"./AdminFlash-fd30fc32.js";import"./WizardSkuCatalog-ec718691.js";import"./formatErrorMessage-ae84bff6.js";function s({productOptions:o,flashSale:r}){return t(m,{productOptions:o,flashSale:r,mode:"edit"})}export{s as default};

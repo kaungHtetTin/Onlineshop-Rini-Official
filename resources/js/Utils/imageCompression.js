@@ -87,5 +87,6 @@ export async function compressCanvasImage(sourceCanvas, options = {}) {
         return smallestBlob;
     }
 
-    throw new Error('Image could not be compressed below 1 MB. Try cropping a smaller area.');
+    const maxSizeKb = Math.floor(maxSizeBytes / 1024);
+    throw new Error(`Image could not be compressed below ${maxSizeKb} KB. Try cropping a smaller area.`);
 }
